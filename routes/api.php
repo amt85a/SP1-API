@@ -17,3 +17,27 @@ use Illuminate\Support\Facades\Route;
 Route::middleware('auth:sanctum')->get('/user', function (Request $request) {
     return $request->user();
 });
+
+Route::prefix('v1')->group(function () {
+
+    Route::post('register', [\App\Http\Controllers\API\AuthController::class, 'register'])->name('register');
+    Route::post('login', [\App\Http\Controllers\API\AuthController::class, 'login'])->name('login');
+
+
+    Route::middleware('auth:sanctum')->group(function () {
+
+    });
+
+});
+
+if (env("APP_DEBUG")){
+
+    Route::prefix('v1/debug')->group(function () {
+
+        Route::post('register', [\App\Http\Controllers\API\AuthController::class, 'register']);
+        Route::post('login', [\App\Http\Controllers\API\AuthController::class, 'login']);
+
+
+    });
+
+}
