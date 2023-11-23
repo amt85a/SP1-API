@@ -25,7 +25,7 @@ Route::prefix('v1')->group(function () {
 
 
     Route::middleware('auth:sanctum')->group(function () {
-
+        Route::apiResource('booking',\App\Http\Controllers\API\v1\BookingController::class);
     });
 
 });
