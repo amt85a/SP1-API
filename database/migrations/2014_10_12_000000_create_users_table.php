@@ -17,6 +17,16 @@ return new class extends Migration
             $table->string('email')->unique();
             $table->timestamp('email_verified_at')->nullable();
             $table->string('password');
+            // héritage
+            $table->unsignedBigInteger('typeUsers_id');
+            $table->foreign('typeUsers_id')
+                ->references('id')->on('typeUsers')->onDelete('cascade');
+            // if User is Driver
+            $table->string('street')->nullable();
+            $table->string('postalCode')->nullable();
+            $table->string('city')->nullable();
+            $table->string('phoneNumber')->nullable();
+            // Information
             $table->rememberToken();
             $table->timestamps();
         });

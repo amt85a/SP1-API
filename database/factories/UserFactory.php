@@ -26,6 +26,11 @@ class UserFactory extends Factory
             'email_verified_at' => now(),
             'password' => static::$password ??= Hash::make('password'),
             'remember_token' => Str::random(10),
+            'typeUsers_id' => fake()->numberBetween(1,3),
+            'street' => fake()->streetAddress(),
+            'postalCode' => fake()->postcode(),
+            'city' => fake()->city(),
+            'phoneNumber' => fake()->phoneNumber(),
         ];
     }
 
