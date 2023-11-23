@@ -18,9 +18,8 @@ return new class extends Migration
             $table->timestamp('email_verified_at')->nullable();
             $table->string('password');
             // héritage
-            $table->unsignedBigInteger('typeUsers_id');
-            $table->foreign('typeUsers_id')
-                ->references('id')->on('typeUsers')->onDelete('cascade');
+            $table->foreignid('typeUsers_id')->constrained();
+            //$table->foreign("typeUsers_id")->references('id')->on('typeUsers');
             // if User is Driver
             $table->string('street')->nullable();
             $table->string('postalCode')->nullable();
