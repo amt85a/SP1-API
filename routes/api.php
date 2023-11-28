@@ -23,9 +23,11 @@ Route::prefix('v1')->group(function () {
     Route::post('register', [\App\Http\Controllers\API\AuthController::class, 'register'])->name('register');
     Route::post('login', [\App\Http\Controllers\API\AuthController::class, 'login'])->name('login');
 
-
     Route::middleware('auth:sanctum')->group(function () {
+
+        Route::get('booking/desk',[\App\Http\Controllers\API\v1\BookingController::class, 'indexDesk'])->name('booking.indexDesk');
         Route::apiResource('booking',\App\Http\Controllers\API\v1\BookingController::class);
+
     });
 
 });

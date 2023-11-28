@@ -7,6 +7,7 @@ use App\Http\Requests\StoreBookingRequest;
 use App\Http\Requests\UpdateBookingRequest;
 use App\Models\Booking;
 use Illuminate\Support\Facades\Log;
+use Illuminate\Support\Facades\DB;
 
 class BookingController extends Controller
 {
@@ -23,6 +24,15 @@ class BookingController extends Controller
             Log::debug($json);
 
             return $json;
+    }
+
+    /**
+     * Display a listing of the resource.
+     */
+    public function indexDesk()
+    {
+        Log::debug("The route /Booking has been accessed : BookingController@indexDesk()");
+        return DB::select('call ps_bookings_car_model_agency_user_status();');
     }
 
     /**

@@ -18,7 +18,8 @@ class AuthController extends BaseController
     public function register(Request $request)
     {
         $validator = Validator::make($request->all(), [
-            'name' => 'required',
+            'firstName' => 'required',
+            'lastName' => 'required',
             'email' => 'required|email',
             'password' => 'required',
         ]);
@@ -31,7 +32,8 @@ class AuthController extends BaseController
         $input['password'] = bcrypt($input['password']);
         $user = User::create($input);
         $success['token'] =  $user->createToken('MyApp')->plainTextToken;
-        $success['name'] =  $user->name;
+        $success['firstName'] =  $user->firstName;
+        $success['lastName'] =  $user->lastName;
 
         return $this->sendResponse($success, 'User register successfully.');
     }
@@ -49,7 +51,7 @@ class AuthController extends BaseController
         if(Auth::attempt(['email' => $request->email, 'password' => $request->password])){
             $user = Auth::user();
             $success['token'] =  $user->createToken('MyApp')->plainTextToken;
-            $success['name'] =  $user->name;
+            $success['firstName'] =  $user->firstName;
 
             return $this->sendResponse($success, 'User login successfully.');
         }

@@ -22,7 +22,7 @@ return new class extends Migration
                             inner join models on cars.model_id = models.id
                             inner join agencies on bookings.agency_id = agencies.id
                             inner join users on bookings.user_id = users.id
-                            inner join status on bookings.status_id = status.id
+                            inner join status on bookings.status_id = status.id;
                         END;'
         );
     }
