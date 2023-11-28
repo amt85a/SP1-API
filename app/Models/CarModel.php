@@ -5,14 +5,14 @@ namespace App\Models;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Model;
 
-class Modele extends Model
+class CarModel extends Model
 {
     protected $fillable = [
         'name',
         'nbSeat',
         'logo',
     ];
-    protected $table = "models";
+    protected $table = "carModels";
 
     use HasFactory;
     public function car()

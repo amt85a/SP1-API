@@ -2,7 +2,7 @@
 
 namespace Database\Factories;
 
-use App\Models\Modele;
+use App\Models\CarModel;
 use Illuminate\Database\Eloquent\Factories\Factory;
 
 /**
@@ -18,11 +18,11 @@ class CarFactory extends Factory
     public function definition(): array
     {
         $isUsable = [true, false];
-        $countModel = Modele::count();
+        $countModel = CarModel::count();
         return [
             "licensePlate" => fake()->postcode(),
             "isUsable" => $isUsable[rand(0,1)],
-            "model_id" => rand(1,$countModel),
+            "carModel_id" => rand(1,$countModel),
         ];
     }
 }

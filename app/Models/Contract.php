@@ -19,7 +19,7 @@ class Contract extends Model
 
     public function model()
     {
-        return $this->hasOne(Modele::class);
+        return $this->hasOne(CarModel::class);
     }
 
 }

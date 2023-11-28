@@ -19,7 +19,7 @@ class DatabaseSeeder extends Seeder
             UserSeeder::class,
             PathSeeder::class,
             AgencySeeder::class,
-            ModelSeeder::class,
+            CarModelSeeder::class,
             CarSeeder::class,
             BookingSeeder::class,
         ]);
