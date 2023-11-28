@@ -15,6 +15,9 @@ return new class extends Migration
             $table->id();
             $table->string('licensePlate');
             $table->boolean('isUsable');
+            // Model
+            $table->foreignid('model_id')->constrained();
+
             $table->timestamps();
         });
     }
