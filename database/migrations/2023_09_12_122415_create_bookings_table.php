@@ -23,6 +23,8 @@ return new class extends Migration
             $table->foreignid("status_id")->references('id')->on('status');
             // Path
             $table->foreignid('path_id')->constrained();
+            // Agency
+            $table->foreignid('agency_id')->constrained();
 
             $table->timestamps();
         });
