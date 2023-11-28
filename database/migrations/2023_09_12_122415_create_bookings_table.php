@@ -19,6 +19,10 @@ return new class extends Migration
             $table->foreignid('user_id')->constrained();
             // Car
             $table->foreignid('car_id')->constrained();
+            // Status
+            $table->foreignid("status_id")->references('id')->on('status');
+            // Path
+            $table->foreignid('path_id')->constrained();
 
             $table->timestamps();
         });
