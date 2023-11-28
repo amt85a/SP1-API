@@ -2,6 +2,7 @@
 
 namespace Database\Factories;
 
+use App\Models\TypeUser;
 use Illuminate\Database\Eloquent\Factories\Factory;
 use Illuminate\Support\Facades\Hash;
 use Illuminate\Support\Str;
@@ -20,13 +21,14 @@ class UserFactory extends Factory
      */
     public function definition(): array
     {
+        $typeUserCount = TypeUser::count();
         return [
             'name' => fake()->name(),
-            'email' => fake()->unique()->safeEmail(),
+            'email' => fake()->firstName().'@seven.fr',
             'email_verified_at' => now(),
             'password' => static::$password ??= Hash::make('password'),
             'remember_token' => Str::random(10),
-            'typeUsers_id' => fake()->numberBetween(1,3),
+            'typeUsers_id' => fake()->numberBetween(1,$typeUserCount),
             'street' => fake()->streetAddress(),
             'postalCode' => fake()->postcode(),
             'city' => fake()->city(),

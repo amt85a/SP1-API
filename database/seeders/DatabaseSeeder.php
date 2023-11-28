@@ -3,6 +3,7 @@
 namespace Database\Seeders;
 
 // use Illuminate\Database\Console\Seeds\WithoutModelEvents;
+use App\Models\Status;
 use Illuminate\Database\Seeder;
 
 class DatabaseSeeder extends Seeder
@@ -14,9 +15,15 @@ class DatabaseSeeder extends Seeder
     {
         $this->call([
             TypeUserSeeder::class,
-            //UserSeeder::class,
+            StatusSeeder::class,
+            UserSeeder::class,
+            PathSeeder::class,
+            AgencySeeder::class,
+            ModelSeeder::class,
+            CarSeeder::class,
+            BookingSeeder::class,
         ]);
-        \App\Models\TypeUser::factory(10)->create();
+        //\App\Models\TypeUser::factory(10)->create();
         //\App\Models\User::factory(10)->create();
     }
 }

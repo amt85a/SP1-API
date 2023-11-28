@@ -2,6 +2,7 @@
 
 namespace Database\Seeders;
 
+use App\Models\User;
 use Illuminate\Database\Console\Seeds\WithoutModelEvents;
 use Illuminate\Database\Seeder;
 
@@ -13,15 +14,16 @@ class UserSeeder extends Seeder
      */
     public function run(): void
     {
-        \App\Models\User::factory()->create([
+        User::factory()->create([
             'name' => 'usersio',
             'email' => 'usersio@test.fr',
             'password' => '$2y$10$QxKpohJpJpXD7f9RyJG3zu5Juvjor8JrGx0t5Ig971SexpYLNP8Fq',
-            'typeUsers_id' => 1,
+            'typeUsers_id' => 2,
             'street' => null,
             'postalCode' => null,
             'city' => null,
             'phoneNumber' => null,
         ]);
+        User::factory()->count(10)->create();
     }
 }

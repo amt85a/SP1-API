@@ -12,6 +12,7 @@ class Modele extends Model
         'nbSeat',
         'logo',
     ];
+    protected $table = "models";
 
     use HasFactory;
     public function car()
