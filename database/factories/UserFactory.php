@@ -24,7 +24,8 @@ class UserFactory extends Factory
         $randomNumber = rand(1,TypeUser::count());
         if ($randomNumber== 3 ) {
             return [
-                'name' => fake()->name(),
+                'firstName' => fake()->firstName(),
+                'lastName' => fake()->lastName(),
                 'businessName' => fake()->company(),
                 'email' => fake()->firstName().'@seven.fr',
                 'email_verified_at' => now(),
@@ -40,7 +41,8 @@ class UserFactory extends Factory
         }
         else {
             return [
-                'name' => fake()->name(),
+                'firstName' => fake()->firstName(),
+                'lastName' => fake()->lastName(),
                 'businessName' => fake()->company(),
                 'email' => fake()->firstName().'@seven.fr',
                 'email_verified_at' => now(),
