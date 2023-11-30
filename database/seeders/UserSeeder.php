@@ -23,6 +23,7 @@ class UserSeeder extends Seeder
             'postalCode' => null,
             'city' => null,
             'phoneNumber' => null,
+            'licenceNumber' => null,
         ]);
         User::factory()->count(10)->create();
     }

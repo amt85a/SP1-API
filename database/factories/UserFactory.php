@@ -35,6 +35,7 @@ class UserFactory extends Factory
                 'postalCode' => fake()->postcode(),
                 'city' => fake()->city(),
                 'phoneNumber' => fake()->phoneNumber(),
+                'licenceNumber' =>fake()->creditCardNumber(),
             ];
         }
         else {
