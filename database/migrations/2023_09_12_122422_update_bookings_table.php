@@ -17,9 +17,9 @@ return new class extends Migration
 
                         CREATE PROCEDURE ps_bookings_car_model_agency_user_status()
                         BEGIN
-                            select bookings.id,models.name as model,cars.licensePlate,agencies.name as agency,users.firstName,users.lastName,users.businessName,status.name as status from bookings
+                            select bookings.id,carModels.name as model,cars.licensePlate,agencies.name as agency,users.firstName,users.lastName,users.businessName,status.name as status from bookings
                             inner join cars on bookings.car_id = cars.id
-                            inner join models on cars.model_id = models.id
+                            inner join carModels on cars.carModel_id = carModels.id
                             inner join agencies on bookings.agency_id = agencies.id
                             inner join users on bookings.user_id = users.id
                             inner join status on bookings.status_id = status.id;
