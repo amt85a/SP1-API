@@ -10,6 +10,7 @@ class TypeUser extends Model
     protected $fillable = [
         'label',
     ];
+    protected $table = "typeUsers";
 
     use HasFactory;
     public function user()

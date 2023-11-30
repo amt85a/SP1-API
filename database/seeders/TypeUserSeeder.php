@@ -2,8 +2,10 @@
 
 namespace Database\Seeders;
 
+use App\Models\TypeUser;
 use Illuminate\Database\Console\Seeds\WithoutModelEvents;
 use Illuminate\Database\Seeder;
+use Nette\Utils\Type;
 
 
 class TypeUserSeeder extends Seeder
@@ -13,14 +15,13 @@ class TypeUserSeeder extends Seeder
      */
     public function run(): void
     {
-        \App\Models\TypeUser::factory()->create([
-            'label' => 'admin',
-        ]);
-        \App\Models\TypeUser::factory()->create([
-            'label' => 'cutomer',
-        ]);
-        \App\Models\TypeUser::factory()->create([
-            'label' => 'driver',
-        ]);
+        $type = ['user', 'admin', 'driver', 'customer'];
+        foreach ($type as $item) {
+            TypeUser::create([
+                "label" => $item,
+            ]);
+
+        }
+
     }
 }

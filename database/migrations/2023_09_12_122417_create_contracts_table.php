@@ -16,7 +16,7 @@ return new class extends Migration
             // Agency
             $table->foreignid('agency_id')->constrained();
             // Model
-            $table->foreignid('model_id')->constrained();
+            $table->foreignid('carModel_id')->constrained();
 
             $table->timestamps();
         });

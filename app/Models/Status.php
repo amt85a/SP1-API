@@ -10,6 +10,7 @@ class Status extends Model
     protected $fillable = [
         'name',
     ];
+    protected $table = 'status';
 
     use HasFactory;
     public function booking()

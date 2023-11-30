@@ -27,6 +27,7 @@ return new class extends Migration
             $table->string('postalCode')->nullable();
             $table->string('city')->nullable();
             $table->string('phoneNumber')->nullable();
+            $table->string('licenceNumber')->nullable();
             // Information
             $table->rememberToken();
             $table->timestamps();
