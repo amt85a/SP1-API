@@ -18,6 +18,7 @@ return new class extends Migration
             $table->string('email')->unique();
             $table->timestamp('email_verified_at')->nullable();
             $table->string('password');
+            $table->string('businessName')->nullable();
             // héritage
             $table->foreignid('typeUsers_id')->nullable()->constrained();
             //$table->foreign("typeUsers_id")->references('id')->on('typeUsers');
