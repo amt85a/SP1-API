@@ -13,6 +13,6 @@ class PartSeeder extends Seeder
      */
     public function run(): void
     {
-        Part::factory()->count(15)->create();
+        Part::factory()->count(150)->create();
     }
 }

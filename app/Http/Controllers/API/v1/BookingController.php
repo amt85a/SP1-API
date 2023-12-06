@@ -27,15 +27,6 @@ class BookingController extends Controller
     }
 
     /**
-     * Display a listing of the resource.
-     */
-    public function indexDesk()
-    {
-        Log::debug("The route /Booking has been accessed : BookingController@indexDesk()");
-        return DB::select('call ps_bookings_car_model_agency_user_status();');
-    }
-
-    /**
      * Store a newly created resource in storage.
      */
     public function store(StoreBookingRequest $request)
@@ -100,5 +91,20 @@ class BookingController extends Controller
 
             return $json;
 
+    }
+
+    /**
+     * Display a listing of the resource.
+     */
+    public function indexDesk()
+    {
+        Log::debug("The route /Booking has been accessed : BookingController@indexDesk()");
+        return DB::select('call ps_bookings_car_model_agency_user_status();');
+    }
+
+    public function showDesk(Booking $booking)
+    {
+        Log::debug("The route /Booking has been accessed : BookingController@showDesk()");
+        return DB::select('call ps_control_booking(?);',[$booking['id']]);
     }
 }

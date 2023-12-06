@@ -14,6 +14,6 @@ class ControlSeeder extends Seeder
      */
     public function run(): void
     {
-        Control::factory()->count(10)->create();
+        Control::factory()->count(100)->create();
     }
 }
