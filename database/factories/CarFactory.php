@@ -21,7 +21,7 @@ class CarFactory extends Factory
         $countModel = CarModel::count();
         return [
             "licensePlate" => fake()->postcode(),
-            "isUsable" => $isUsable[rand(0,1)],
+            "isUsable" => fake()->boolean(),
             "carModel_id" => rand(1,$countModel),
         ];
     }
