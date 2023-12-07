@@ -12,7 +12,7 @@ return new class extends Migration
     public function up(): void
     {
         Schema::create('control_parts', function (Blueprint $table) {
-            $table->foreignid('control_id')->constrained();
+            $table->foreignid('control_id')->constrained()->cascadeOnDelete();
             $table->foreignid('part_id')->constrained();
             $table->primary(['control_id','part_id']);
             $table->timestamps();

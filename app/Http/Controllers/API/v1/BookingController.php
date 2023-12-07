@@ -107,4 +107,10 @@ class BookingController extends Controller
         Log::debug("The route /Booking has been accessed : BookingController@showDesk()");
         return DB::select('call ps_control_booking(?);',[$booking['id']]);
     }
+    public function showWeb(Booking $booking)
+    {
+        Log::debug("The route /Booking has been accessed : BookingController@showDesk()");
+        return DB::select('call ps_bookings_car_model_agency_user_status_get_one(?);',[$booking['id']]);
+
+    }
 }

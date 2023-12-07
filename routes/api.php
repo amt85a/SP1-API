@@ -27,6 +27,7 @@ Route::prefix('v1')->group(function () {
 
         Route::get('booking/desk',[\App\Http\Controllers\API\v1\BookingController::class, 'indexDesk'])->name('booking.indexDesk');
         Route::get('booking/{booking}/desk',[\App\Http\Controllers\API\v1\BookingController::class, 'showDesk'])->name('booking.showDesk');
+        Route::get('booking/{booking}/web',[\App\Http\Controllers\API\v1\BookingController::class, 'showWeb'])->name('booking.showWeb');
         Route::apiResource('booking',\App\Http\Controllers\API\v1\BookingController::class);
 
     });
