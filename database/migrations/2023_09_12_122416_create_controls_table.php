@@ -16,7 +16,7 @@ return new class extends Migration
             $table->date('date');
             $table->integer('mileage');
             // Booking
-            $table->foreignid('booking_id')->constrained();
+            $table->foreignid('booking_id')->constrained()->cascadeOnDelete();
 
             $table->timestamps();
         });
