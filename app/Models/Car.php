@@ -12,6 +12,11 @@ class Car extends Model
         'isUsable',
     ];
 
+    protected $hidden = [
+        'created_at',
+        'updated_at',
+    ];
+
     use HasFactory;
     public function booking()
     {

@@ -24,7 +24,7 @@ return new class extends Migration
                             inner join users on bookings.user_id = users.id
                             inner join status on bookings.status_id = status.id;
                         END;'
-        );
+       );
     }
 
     /**
