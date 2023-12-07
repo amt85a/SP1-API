@@ -29,7 +29,10 @@ Route::prefix('v1')->group(function () {
         Route::get('booking/{booking}/desk',[\App\Http\Controllers\API\v1\BookingController::class, 'showDesk'])->name('booking.showDesk');
         Route::apiResource('booking',\App\Http\Controllers\API\v1\BookingController::class);
         Route::apiResource('car',\App\Http\Controllers\API\v1\CarController::class);
+<<<<<<< HEAD
 
+=======
+>>>>>>> d97e8e5 (Car request with controller)
     });
 
 });
