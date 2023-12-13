@@ -13,7 +13,7 @@ class StatusSeeder extends Seeder
      */
     public function run(): void
     {
-        $status = ["à préparer","prêt à partir", "contrôlé au départ", "contrôlé à l'arrivée"];
+        $status = ["à préparer","prêt à partir", "contrôlé au départ", "contrôlé à l'arrivée","contrôlé au retrait","contrôlé à la restitution"];
         foreach ($status as $st) {
             Status::create([
                 "name" => $st,
