@@ -24,7 +24,7 @@ Route::prefix('v1')->group(function () {
     Route::post('login', [\App\Http\Controllers\API\AuthController::class, 'login'])->name('login');
 
     Route::middleware('auth:sanctum')->group(function () {
-
+        Route::get('booking/mobile',[\App\Http\Controllers\API\v1\BookingController::class, 'indexMobile'])->name('booking.indexMobile');
         Route::get('booking/desk',[\App\Http\Controllers\API\v1\BookingController::class, 'indexDesk'])->name('booking.indexDesk');
         Route::get('booking/{booking}/desk',[\App\Http\Controllers\API\v1\BookingController::class, 'showDesk'])->name('booking.showDesk');
         Route::get('booking/{booking}/web',[\App\Http\Controllers\API\v1\BookingController::class, 'showWeb'])->name('booking.showWeb');

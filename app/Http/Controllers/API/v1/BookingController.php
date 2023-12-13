@@ -113,4 +113,9 @@ class BookingController extends Controller
         return DB::select('call ps_bookings_car_model_agency_user_status_get_one(?);',[$booking['id']]);
 
     }
+    public function indexMobile()
+    {
+        Log::debug("The route /Booking has been accessed : BookingController@indexMobile()");
+        return DB::select('call ps_bookings_car_model_user_status();');
+    }
 }
