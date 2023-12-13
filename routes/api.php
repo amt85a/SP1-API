@@ -29,7 +29,9 @@ Route::prefix('v1')->group(function () {
         Route::get('booking/{booking}/desk',[\App\Http\Controllers\API\v1\BookingController::class, 'showDesk'])->name('booking.showDesk');
         Route::get('booking/{booking}/web',[\App\Http\Controllers\API\v1\BookingController::class, 'showWeb'])->name('booking.showWeb');
         Route::apiResource('booking',\App\Http\Controllers\API\v1\BookingController::class);
+        Route::apiResource('user',\App\Http\Controllers\API\v1\UserController::class);
         Route::apiResource('car',\App\Http\Controllers\API\v1\CarController::class);
+        Route::get('countModel',[\App\Http\Controllers\API\v1\ModelController::class, 'countModel'])->name('model.countModel');
         Route::apiResource('model',\App\Http\Controllers\API\v1\ModelController::class);
 
     });

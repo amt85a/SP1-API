@@ -38,3 +38,4 @@ return new class extends Migration
         DB::unprepared('  DROP PROCEDURE IF EXISTS ps_bookings_car_model_agency_user_status_get_one;');
     }
 };
+

@@ -96,4 +96,10 @@ class ModelController extends Controller
             return $json;
 
     }
+
+    public function countModel()
+    {
+        Log::debug("The route /countModel has been accessed : ModelController@countModel()");
+        return DB::select('call ps_count_model_booking();');
+    }
 }
