@@ -10,6 +10,12 @@ class Booking extends Model
     protected $fillable = [
         'beginDate',
         'endingDate',
+        'user_id',
+        'car_id',
+        'status_id',
+        'path_id',
+        'beginAgency_id',
+        'endAgency_id',
     ];
 
     use HasFactory;
@@ -21,5 +27,13 @@ class Booking extends Model
     public function car()
     {
         return $this->belongsTo(Car::class);
+    }
+    public function beginAgency()
+    {
+        return $this->belongsTo(Agency::class, 'beginAgency_id');
+    }
+
+    public function endAgency() {
+        return $this->belongsTo(Agency::class, 'endAgency_id');
     }
 }

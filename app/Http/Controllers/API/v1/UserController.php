@@ -91,4 +91,17 @@ class UserController extends Controller
             return $json;
 
     }
+
+    public function getDrivers() {
+        $drivers = User::where('typeUsers_id', 3)->get();
+        $json = response()->json($drivers);
+        Log::debug("The route /User has been accessed : UserController@getDrivers()");
+        Log::debug($json);
+
+        return $json;
+    }
+
+    public function getUserByEmail($email) {
+        return DB::select('call ps_get_user_by_email(?);',$email);
+    }
 }

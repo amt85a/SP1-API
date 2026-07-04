@@ -5,6 +5,7 @@ namespace Database\Seeders;
 use App\Models\User;
 use Illuminate\Database\Console\Seeds\WithoutModelEvents;
 use Illuminate\Database\Seeder;
+use Illuminate\Support\Facades\Hash;
 
 
 class UserSeeder extends Seeder
@@ -18,7 +19,7 @@ class UserSeeder extends Seeder
             'firstName' => 'usersio',
             'lastName' => 'sio',
             'email' => 'usersio@test.fr',
-            'password' => '$2y$10$QxKpohJpJpXD7f9RyJG3zu5Juvjor8JrGx0t5Ig971SexpYLNP8Fq',
+            'password' => Hash::make('password'),
             'typeUsers_id' => 2,
             'street' => null,
             'postalCode' => null,
@@ -26,6 +27,6 @@ class UserSeeder extends Seeder
             'phoneNumber' => null,
             'licenceNumber' => null,
         ]);
-        User::factory()->count(10)->create();
+        User::factory()->count(150)->create();
     }
 }

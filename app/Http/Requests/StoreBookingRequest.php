@@ -22,7 +22,14 @@ class StoreBookingRequest extends FormRequest
     public function rules(): array
     {
         return [
-            //
+            'beginDate' => 'required|date',
+            'endingDate' => 'required|date',
+            'user_id' => 'required|integer',
+            'car_id' => 'required|integer',
+            'status_id' => 'required|integer',
+            'path_id' => 'required|integer',
+            'beginAgency_id' => 'required|integer',
+            'endAgency_id' => 'required|integer',
         ];
     }
 }

@@ -31,12 +31,27 @@ class BookingController extends Controller
      */
     public function store(StoreBookingRequest $request)
     {
+        //dd($request->validate());
             $this->validate($request, [
-                'name' => 'required|max:100',
+                'beginDate' => 'required|date',
+                'endingDate' => 'required|date',
+                'user_id' => 'required|integer',
+                'car_id' => 'required|integer',
+                'status_id' => 'required|integer',
+                'path_id' => 'required|integer',
+                'beginAgency_id' => 'required|integer',
+                'endAgency_id' => 'required|integer',
             ]);
 
         $booking = Booking::create([
-                'name' => $request->name,
+            'beginDate' => $request->beginDate,
+            'endingDate' => $request->endingDate,
+            'user_id' => $request->user_id,
+            'car_id' => $request->car_id,
+            'status_id' => $request->status_id,
+            'path_id' => $request->path_id,
+            'beginAgency_id' => $request->beginAgency_id,
+            'endAgency_id' => $request->endAgency_id,
             ]);
 
             $json = response()->json($booking, 201);

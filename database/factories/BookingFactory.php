@@ -34,7 +34,8 @@ class BookingFactory extends Factory
             "car_id" => fake()->numberBetween(1,$carCount),
             "status_id" => fake()->numberBetween(1,$statusCount),
             "path_id" => fake()->numberBetween(1,$pathCount),
-            "agency_id" => fake()->numberBetween(1,$agencyCount),
+            "beginAgency_id" => fake()->numberBetween(1,$agencyCount),
+            "endAgency_id" => fake()->numberBetween(1,$agencyCount),
         ];
     }
 }

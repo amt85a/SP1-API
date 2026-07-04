@@ -16,7 +16,7 @@ return new class extends Migration
             $table->date('beginDate');
             $table->date('endingDate');
             // User
-            $table->foreignid('user_id')->constrained();
+            $table->foreignid('user_id')->nullable()->constrained();
             // Car
             $table->foreignid('car_id')->constrained();
             // Status
@@ -24,7 +24,8 @@ return new class extends Migration
             // Path
             $table->foreignid('path_id')->constrained();
             // Agency
-            $table->foreignid('agency_id')->constrained();
+            $table->foreignid('beginAgency_id')->references('id')->on('agencies');
+            $table->foreignid('endAgency_id')->nullable()->references('id')->on('agencies');
 
             $table->timestamps();
         });

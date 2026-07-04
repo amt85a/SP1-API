@@ -20,7 +20,7 @@ return new class extends Migration
                             select bookings.id,bookings.beginDate,bookings.endingDate,carModels.name as model,cars.licensePlate,agencies.name as agencyName,agencies.postalCode as agencyPostalCode,agencies.location as agencyLocation,users.firstName,users.lastName,users.businessName,status.name as status,users.phoneNumber as driverPhoneNumber,paths.type as pathType from bookings
                             inner join cars on bookings.car_id = cars.id
                             inner join carModels on cars.carModel_id = carModels.id
-                            inner join agencies on bookings.agency_id = agencies.id
+                            inner join agencies on ((bookings.beginAgency_id = agencies.id) AND (bookings.endAgency_id = agencies.id))
                             inner join users on bookings.user_id = users.id
                             inner join status on bookings.status_id = status.id
                             inner join paths on bookings.path_id = paths.id
